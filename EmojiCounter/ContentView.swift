@@ -8,40 +8,22 @@
 import SwiftUI
 
 struct ContentView: View {
-    
+   
     var body: some View {
-        let emojis: [Emoji] = [
-            Emoji(id: "smiley", counter: 0),
-            Emoji(id: "grinning", counter: 0),
-            Emoji(id: "pizza", counter: 0),
-            Emoji(id: "baseball", counter: 0),
-            Emoji(id: "cowboy", counter: 0),
-            Emoji(id: "tiger", counter: 0)
-        ]
-        
+       
         NavigationStack {
             List {
+                let emojis = [
+                    Emoji(id: "smiley"),
+                    Emoji(id: "grinning"),
+                    Emoji(id: "pizza"),
+                    Emoji(id: "baseball"),
+                    Emoji(id: "cowboy"),
+                    Emoji(id: "tiger")
+                ]
+                
                 ForEach(emojis) {emoji in
-                    HStack {
-                        Image(systemName: "plus")
-                            .imageScale(.large)
-                            .symbolVariant(.rectangle)
-                            .onTapGesture {
-                                emoji.counter += 1
-                            }
-                        Spacer()
-                        Image(emoji.id)
-                            .imageScale(.medium)
-                        Text("Counter: \(emoji.counter)")
-                        Spacer()
-                        Image(systemName: "minus")
-                            .imageScale(.large)
-                            .symbolVariant(.rectangle)
-                            .onTapGesture {
-                                emoji.counter -= 1
-                            }
-                    }
-                    
+                    ListItem(emoji:emoji.id)
                 }
                 
             }
@@ -58,12 +40,39 @@ struct ContentView: View {
         
     
     
+    struct ListItem: View {
+        @State var counter : Int = 0
+        var emoji : String
+        
+        var body: some View {
+            HStack {
+                Image(systemName: "plus")
+                    .imageScale(.large)
+                    .symbolVariant(.rectangle)
+                    .onTapGesture {
+                        counter += 1
+                    }
+                Spacer()
+                Image(emoji)
+                    .imageScale(.medium)
+                Text("Counter: \(counter)")
+                Spacer()
+                Image(systemName: "minus")
+                    .imageScale(.large)
+                    .symbolVariant(.rectangle)
+                    .onTapGesture {
+                        counter -= 1
+                    }
+            }
+        }
+          
+    }
     struct Emoji: Identifiable {
         var id: String
-        @State var counter : Int
+    }
+       
     }
     
-}
 #Preview {
     ContentView()
 }
